@@ -70,9 +70,14 @@ h1, h2, h3 {
 .hero {
   position: relative;
   text-align: center;
-  padding: 120px 16px 110px;
-  background: radial-gradient(ellipse at center, rgba(201, 165, 74, 0.10), transparent 65%);
+  padding: 150px 16px 140px;
+  /* Venue photo goes in images/venue.jpg. Until it exists, the green gradient shows on its own. */
+  background:
+    linear-gradient(rgba(25, 48, 42, 0.62), rgba(25, 48, 42, 0.72) 60%, var(--bg)),
+    url("images/venue.jpg") center / cover no-repeat,
+    radial-gradient(ellipse at center, rgba(201, 165, 74, 0.10), transparent 65%);
 }
+.hero h1, .hero-date, .hero-venue { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
 .eyebrow {
   font-family: var(--serif);
   font-size: 0.85rem;
