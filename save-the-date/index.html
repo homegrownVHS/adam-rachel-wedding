@@ -76,11 +76,11 @@
     body.intro { overflow: hidden; }
 
     /* 2. The invitation */
-    .invite { padding: 70px 0 30px; }
-    .invite .where { font-size: clamp(2.5rem, 12vw, 3.4rem); margin: 10px 0 6px; }
+    .invite { padding: 26px 0 0; }
+    .invite .where { font-size: clamp(2.3rem, 11vw, 3.2rem); margin: 6px 0 4px; }
     .invite .when { font-family: var(--serif); font-size: 1.05rem; letter-spacing: 0.2em; text-transform: uppercase; margin: 0; }
-    .invite .town { color: var(--muted); font-style: italic; margin: 0 0 6px; }
-    .collage { position: relative; margin: 44px auto 0; width: 100%; max-width: 400px; aspect-ratio: 400 / 500; container-type: inline-size; }
+    .invite .town { color: var(--muted); font-style: italic; margin: 0 0 2px; }
+    .collage { position: relative; margin: 22px auto 0; width: min(100%, 400px, max(225px, calc((100vh - 350px) * .8))); width: min(100%, 400px, max(225px, calc((100svh - 350px) * .8))); aspect-ratio: 400 / 500; container-type: inline-size; }
     .paper { position: absolute; background: #fbf6e9; color: var(--ink); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42); }
     .paper::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(31, 58, 46, 0.35); pointer-events: none; }
     .card-a { left: 6%; top: 0; width: 80%; aspect-ratio: 7 / 5; transform: rotate(-3deg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding-right: 13%; }
@@ -98,8 +98,10 @@
     .in .rise.r2 { transition-delay: .25s; } .in .rise.r3 { transition-delay: .5s; } .in .rise.r4 { transition-delay: .7s; }
 
     /* 3. Countdown */
-    .count { padding: 54px 0 20px; }
-    .clock { display: flex; justify-content: center; gap: 4px; margin: 16px 0 0; font-family: var(--serif); }
+    .count { padding: 14px 0 20px; }
+    .more { display: block; width: 14px; height: 14px; margin: 16px auto 0; border-right: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold); transform: rotate(45deg); animation: nudge 1.6s ease-in-out infinite; }
+    @keyframes nudge { 0%, 100% { translate: 0 0; opacity: .5; } 50% { translate: 0 7px; opacity: 1; } }
+    .clock { display: flex; justify-content: center; gap: 4px; margin: 8px 0 0; font-family: var(--serif); }
     .clock div { min-width: 58px; }
     .clock b { display: block; font-weight: 500; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--cream); }
     .clock span { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
@@ -121,7 +123,7 @@
     .end { padding: 46px 0 calc(60px + env(safe-area-inset-bottom)); }
     .end .btn { margin-top: 30px; }
     @media (prefers-reduced-motion: reduce) {
-      .booth img, .go .booth img { animation: none; transform: none; } .fade, .go .fade { animation: none; opacity: 1; } #intro, .leaves { display: none; } .rise { opacity: 1; translate: 0 0; transition: none; } html { scroll-behavior: auto; }
+      .booth img, .go .booth img { animation: none; transform: none; } .fade, .go .fade { animation: none; opacity: 1; } #intro, .leaves { display: none; } .more { animation: none; } .rise { opacity: 1; translate: 0 0; transition: none; } html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -166,6 +168,7 @@
       <div><b id="c-m">0</b><span>Minutes</span></div><i>:</i>
       <div><b id="c-s">0</b><span>Seconds</span></div>
     </div>
+    <span class="more" aria-hidden="true"></span>
     <div id="ask" hidden>
       <p class="follow">Formal invitation to follow. Please share your address below.</p>
       <a class="btn" href="#address">Share your address</a>
