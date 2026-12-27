@@ -39,7 +39,7 @@
       linear-gradient(to right, transparent, var(--gold) 42%, transparent 42%, transparent 58%, var(--gold) 58%, transparent) center / 100% 1px no-repeat; }
 
     /* 1. The booth */
-    .cover { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px 0 34px; }
+    .cover { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px 0 34px; }
     .cover h1 { font-size: clamp(2.4rem, 12.5vw, 3.7rem); white-space: nowrap; color: var(--gold); }
     .booth { position: relative; height: min(48vh, 430px); height: min(48svh, 430px); aspect-ratio: 560 / 1647; margin: 6px 0 4px; padding: 0; overflow: hidden;
       background: linear-gradient(#0f1f19, #16292200 30%), #142620; border: 1px solid var(--gold);
@@ -49,6 +49,11 @@
     .booth::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 12px 16px -8px rgba(0, 0, 0, 0.7); }
     /* it comes out the way a booth prints: one frame at a time, with a breath between */
     @keyframes print { 0% { transform: translateY(-101%); } 26% { transform: translateY(-66%); } 36% { transform: translateY(-66%); } 60% { transform: translateY(-33%); } 70% { transform: translateY(-33%); } 100% { transform: translateY(0); } }
+    /* falling leaves over the cover, as on the main site */
+    .leaves { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none; overflow: hidden; z-index: 2; opacity: 0; transition: opacity 2s 1s; }
+    .go .leaves { opacity: 1; }
+    .leaf { position: absolute; top: -40px; opacity: 0.8; animation: fall linear infinite; }
+    @keyframes fall { 0% { transform: translate(0, -40px) rotate(0deg); } 50% { transform: translate(40px, 50vh) rotate(160deg); } 100% { transform: translate(-20px, 105vh) rotate(320deg); } }
     .std { font-size: clamp(2.3rem, 11vw, 3.1rem); }
     .date { font-family: var(--serif); font-size: 1.55rem; letter-spacing: 0.14em; margin: -4px 0 8px; }
     .fade { opacity: 0; }
@@ -56,13 +61,13 @@
     .go .fade.d1 { animation-delay: .3s; } .go .fade.d2 { animation-delay: 4.1s; } .go .fade.d3 { animation-delay: 4.7s; }
     @keyframes fade { to { opacity: 1; } }
 
-    /* 0. New Year's opening: disco ball, confetti, "Happy New Year!", "P.S." and then the save the date */
+    /* 0. New Year's opening: fireworks, "Happy New Year!", "P.S." and then the save the date */
     #intro { position: fixed; inset: 0; z-index: 50; background: var(--bg-alt); overflow: hidden; transition: opacity .9s; cursor: pointer; }
     #intro.out { opacity: 0; pointer-events: none; }
     #intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     #intro p { position: absolute; left: 0; right: 0; margin: 0; padding: 0 16px; font-family: var(--script); line-height: 1.05; opacity: 0; pointer-events: none; }
-    #hny { top: 55%; font-size: clamp(3.2rem, 16vw, 5.2rem); color: var(--cream); text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
-    #ps { top: 54%; font-size: clamp(4.6rem, 24vw, 7.5rem); color: var(--gold); }
+    #hny { top: 50%; font-size: clamp(3.2rem, 16vw, 5.2rem); color: var(--cream); text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
+    #ps { top: 46%; font-size: clamp(4.6rem, 24vw, 7.5rem); color: var(--gold); }
     #intro p.pop { animation: pop .7s cubic-bezier(.2, 1.5, .4, 1) forwards; }
     #intro p.bye { animation: bye .5s forwards; }
     @keyframes pop { from { opacity: 0; transform: scale(.4) rotate(-6deg); } to { opacity: 1; transform: scale(1) rotate(-3deg); } }
@@ -115,7 +120,7 @@
     .end { padding: 46px 0 calc(60px + env(safe-area-inset-bottom)); }
     .end .btn { margin-top: 30px; }
     @media (prefers-reduced-motion: reduce) {
-      .booth img, .go .booth img { animation: none; transform: none; } .fade, .go .fade { animation: none; opacity: 1; } #intro { display: none; } .rise { opacity: 1; translate: 0 0; transition: none; } html { scroll-behavior: auto; }
+      .booth img, .go .booth img { animation: none; transform: none; } .fade, .go .fade { animation: none; opacity: 1; } #intro, .leaves { display: none; } .rise { opacity: 1; translate: 0 0; transition: none; } html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -131,6 +136,7 @@
     <p class="script std fade d2">Save the Date</p>
     <p class="date fade d2">10 . 15 . 2027</p>
     <a class="btn fade d3" href="#invite">Open Invitation</a>
+    <div class="leaves" aria-hidden="true"></div>
   </section>
 
   <section class="invite" id="invite">
@@ -208,7 +214,7 @@
     document.querySelectorAll(".invite, .count").forEach(s => io.observe(s));
   } else document.querySelectorAll(".invite, .count").forEach(s => s.classList.add("in"));
 
-  // ---- Opening: a disco ball drops in, confetti bursts with "Happy New Year!", then "P.S." and the save the date.
+  // ---- Opening: white and gold fireworks with "Happy New Year!", then "P.S." and the save the date.
   // Tap anywhere to skip. Skipped entirely for people who ask their phone for reduced motion.
   (function () {
     const intro = $("intro"), cv = $("fx"), g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -217,46 +223,59 @@
     if (still || !g) { finish(); return; }
     intro.addEventListener("click", finish);
     let W, H, D; const size = () => { D = Math.min(2, devicePixelRatio || 1); W = intro.clientWidth; H = intro.clientHeight; cv.width = W * D; cv.height = H * D; }; size(); addEventListener("resize", size);
-    const hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
-    const COLS = ["#c9a54a", "#e8c547", "#f5ecd7", "#ffffff", "#d6cbb2", "#8fb39c"], bits = [];
-    const ease = t => 1 - Math.pow(1 - t, 3), t0 = performance.now(); let burst = false, last = t0;
-    const T_BURST = 1.5, T_PS = 4.3, T_END = 6.4;
+    // a soft glowing dot, drawn once per colour and stamped for every spark
+    const dot = (core, halo) => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, core); gr.addColorStop(.18, core); gr.addColorStop(.4, halo); gr.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return c; };
+    const DOTS = [dot("rgba(255,255,255,1)", "rgba(232,197,71,.55)"), dot("rgba(255,250,235,1)", "rgba(255,255,255,.4)"), dot("rgba(255,236,170,1)", "rgba(201,165,74,.6)")];
+    const TINT = ["#e8c547", "#ffffff", "#f0d77a"];
+    const R = () => Math.random(), sparks = [], rockets = [], flashes = [];
+    // the show: [time, x, y, kind]   kinds: 0 gold peony, 1 white peony, 2 gold willow, 3 ring
+    const SHOW = [[.15, .5, .27, 0], [.75, .22, .2, 1], [1.2, .8, .24, 2], [1.75, .4, .4, 3], [2.2, .68, .14, 1], [2.7, .16, .36, 2], [3.1, .86, .42, 0], [3.5, .5, .2, 2],
+                  [4.35, .3, .26, 1], [4.7, .72, .3, 0], [5.15, .5, .16, 3], [5.5, .2, .4, 2], [5.6, .82, .2, 1]];
+    let next = 0, hny = false; const t0 = performance.now(); let last = t0; const T_PS = 4.4, T_END = 6.9;
+    function burst(x, y, kind) {
+      const S = Math.min(W, H * .7), n = kind === 3 ? 80 : kind === 2 ? 130 : 160, sp = S * (kind === 2 ? .85 : 1.1);
+      flashes.push({ x, y, t: 0, s: S * .1 });
+      for (let i = 0; i < n; i++) { const a = kind === 3 ? i / n * 6.283 : R() * 6.283, m = kind === 3 ? .92 + R() * .08 : Math.pow(R(), .45), v = sp * m;
+        sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: (kind === 2 ? 2.1 : 1.35) * (.75 + R() * .5), d: kind === 1 ? 1 : kind === 0 ? (i % 4 ? 0 : 1) : kind === 2 ? 2 : (i % 2),
+          sz: (kind === 2 ? 3.5 : 4) + R() * 3, drag: kind === 2 ? 1.5 : 2.3, grav: kind === 2 ? S * .42 : S * .2, tw: R() * 6.283 }); }
+    }
     function frame(now) {
       if (done) return; const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
-      g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
-      const R = Math.min(W * .2, H * .13, 110), drop = ease(Math.min(1, t / 1.1)), bx = W / 2 + Math.sin(t * 1.3) * 3, by = -R + (H * .27 + R) * drop, spin = t * .9;
-      // light thrown round the room
-      for (let i = 0; i < 26; i++) { const a = spin * .7 + i * 2.399, r = (.22 + hash(i) * .62) * Math.max(W, H), x = bx + Math.cos(a) * r, y = by + Math.sin(a) * r * .8, s = 5 + hash(i + 9) * 9;
-        const gr = g.createRadialGradient(x, y, 0, x, y, s * 2.4); gr.addColorStop(0, i % 3 ? "rgba(232,197,71,.5)" : "rgba(245,236,215,.55)"); gr.addColorStop(1, "rgba(232,197,71,0)");
-        g.globalAlpha = drop * (.35 + .65 * Math.abs(Math.sin(t * 2 + i))); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, s * 2.4, s * 1.5, a, 0, 6.283); g.fill(); }
-      g.globalAlpha = 1;
-      // the string and the ball: a sphere of small mirrors, turning
-      g.strokeStyle = "rgba(201,165,74,.8)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(bx, 0); g.lineTo(bx, by - R); g.stroke();
-      g.fillStyle = "#0d1a15"; g.beginPath(); g.arc(bx, by, R * 1.01, 0, 6.283); g.fill();
-      const NLAT = 11, st = Math.PI / NLAT, L = [-.45, -.55, .7];
-      for (let i = 0; i < NLAT; i++) { const la0 = -Math.PI / 2 + i * st, la1 = la0 + st, lam = (la0 + la1) / 2, n = Math.max(4, Math.round(2 * NLAT * Math.cos(lam))), sl = 2 * Math.PI / n;
-        for (let j = 0; j < n; j++) { const lo0 = j * sl + spin + i * .3, lom = lo0 + sl / 2, nz = Math.cos(lam) * Math.cos(lom); if (nz <= .02) continue;
-          const nx = Math.cos(lam) * Math.sin(lom), ny = Math.sin(lam), P = (la, lo) => [bx + R * Math.cos(la) * Math.sin(lo), by + R * Math.sin(la)];
-          const a = P(la0, lo0), b = P(la0, lo0 + sl), c = P(la1, lo0 + sl), d = P(la1, lo0);
-          const dif = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]), id = i * 37 + j, fl = Math.pow(Math.max(0, Math.sin(lom * 3 + hash(id) * 6.283 + t * 2)), 14);
-          const v = .16 + dif * .55 + hash(id) * .16 + fl * .9, gold = hash(id + 5) > .62;
-          g.fillStyle = gold ? `rgb(${Math.min(255, v * 262)},${Math.min(255, v * 214)},${Math.min(255, v * 96)})` : `rgb(${Math.min(255, v * 250)},${Math.min(255, v * 246)},${Math.min(255, v * 228)})`;
-          g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); g.strokeStyle = "rgba(13,26,21,.9)"; g.lineWidth = .8; g.stroke(); } }
-      const sh = g.createRadialGradient(bx - R * .35, by - R * .4, R * .05, bx, by, R); sh.addColorStop(0, "rgba(255,255,255,.28)"); sh.addColorStop(.5, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(0,0,0,.45)");
-      g.fillStyle = sh; g.beginPath(); g.arc(bx, by, R, 0, 6.283); g.fill();
-      // confetti
-      if (!burst && t > T_BURST) { burst = true; $("hny").classList.add("pop");
-        for (let i = 0; i < 260; i++) { const a = Math.random() * 6.283, sp = (.35 + Math.random()) * Math.max(W, H) * .95;
-          bits.push({ x: bx, y: by, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - H * .35, w: 6 + Math.random() * 9, h: 10 + Math.random() * 12, r: Math.random() * 6.283, vr: (Math.random() - .5) * 12, c: COLS[i % COLS.length], ph: Math.random() * 6.283, round: i % 5 === 0 }); } }
-      for (const b of bits) { b.vx *= Math.pow(.2, dt); b.vy = b.vy * Math.pow(.25, dt) + H * 1.1 * dt; b.x += b.vx * dt + Math.sin(t * 3 + b.ph) * 22 * dt; b.y += b.vy * dt; b.r += b.vr * dt;
-        if (b.y > H + 30) continue; g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.scale(1, Math.cos(t * 5 + b.ph)); g.fillStyle = b.c;
-        if (b.round) { g.beginPath(); g.arc(0, 0, b.w * .5, 0, 6.283); g.fill(); } else g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore(); }
-      if (t > T_PS - .5 && !$("hny").classList.contains("bye")) $("hny").classList.replace("pop", "bye");
+      g.setTransform(D, 0, 0, D, 0, 0);
+      g.clearRect(0, 0, W, H); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+      while (next < SHOW.length && t >= SHOW[next][0]) { const [, x, y, k] = SHOW[next++]; rockets.push({ x0: W * (x + (R() - .5) * .16), x: W * x, y: H * y, k, t: 0, T: .55 + R() * .15 }); }
+      for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.t += dt; const u = Math.min(1, r.t / r.T), e = 1 - Math.pow(1 - u, 2.2), x = r.x0 + (r.x - r.x0) * e, y = H + (r.y - H) * e;
+        g.globalAlpha = .9; g.drawImage(DOTS[2], x - 5, y - 5, 10, 10);
+        if (R() < .7) sparks.push({ x, y, vx: (R() - .5) * 30, vy: 40 + R() * 40, life: 0, max: .35 + R() * .3, d: 2, sz: 2.5 + R() * 2, drag: 1, grav: 60, tw: R() * 6.283 });
+        if (u >= 1) { burst(r.x, r.y, r.k); rockets.splice(i, 1); if (!hny) { hny = true; $("hny").classList.add("pop"); } } }
+      for (let i = flashes.length - 1; i >= 0; i--) { const f = flashes[i]; f.t += dt; const a = .8 * (1 - f.t / .2); if (a <= 0) { flashes.splice(i, 1); continue; }
+        g.globalAlpha = a; g.drawImage(DOTS[1], f.x - f.s, f.y - f.s, f.s * 2, f.s * 2); }
+      for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.life += dt; const u = p.life / p.max; if (u >= 1) { sparks.splice(i, 1); continue; }
+        const k = Math.exp(-p.drag * dt); p.vx *= k; p.vy = p.vy * k + p.grav * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        // steady glow early, then it breaks into glitter: quick on and off flickers, with the odd star glint
+        let a = Math.pow(1 - u, 1.2); const glit = u > .45; if (glit) a *= R() < .55 ? 1 : .12;
+        const s = p.sz * (glit && R() < .08 ? 2.6 : 1) * (.7 + .3 * Math.sin(t * 20 + p.tw));
+        const tail = p.max > 1.5 ? .11 : .055;   // each spark draws its own short streak, so nothing is left behind on the screen
+        g.globalAlpha = Math.min(1, a) * .55; g.strokeStyle = TINT[p.d]; g.lineWidth = p.sz * .28; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * tail, p.y - p.vy * tail); g.stroke();
+        g.globalAlpha = Math.min(1, a); g.drawImage(DOTS[p.d], p.x - s, p.y - s, s * 2, s * 2);
+        if (glit && R() < .035) { const L = p.sz * 2.4; g.globalAlpha = a; g.strokeStyle = "#fff"; g.lineWidth = 1; g.beginPath(); g.moveTo(p.x - L, p.y); g.lineTo(p.x + L, p.y); g.moveTo(p.x, p.y - L); g.lineTo(p.x, p.y + L); g.stroke(); } }
+      g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+      if (t > T_PS - .5 && $("hny").classList.contains("pop")) $("hny").classList.replace("pop", "bye");
       if (t > T_PS && !$("ps").classList.contains("pop")) $("ps").classList.add("pop");
       if (t > T_END) { finish(); return; }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
+  })();
+
+  // ---- Leaves fall over the cover, the same ones as on the main site
+  (function () {
+    const colors = ["#e8c547", "#d4a62a", "#c9a54a", "#f0d77a", "#b8892b"], box = document.querySelector(".leaves");
+    const MAPLE = "M12 1L13.6 4.6L15.8 3.6L15 8.6L18.6 6.2L19.2 8.6L22.6 8.2L20.4 12.2L21.6 13.4L16.2 16.2L16.6 17.8L12.6 17L12.6 23L11.4 23L11.4 17L7.4 17.8L7.8 16.2L2.4 13.4L3.6 12.2L1.4 8.2L4.8 8.6L5.4 6.2L9 8.6L8.2 3.6L10.4 4.6Z";
+    for (let i = 0; i < 12; i++) { const el = document.createElementNS("http://www.w3.org/2000/svg", "svg"); el.setAttribute("viewBox", "0 0 24 24"); el.setAttribute("class", "leaf");
+      el.innerHTML = '<path fill="' + colors[i % colors.length] + '" d="' + MAPLE + '"/>'; el.style.left = Math.random() * 100 + "%";
+      el.style.animationDuration = 9 + Math.random() * 9 + "s"; el.style.animationDelay = -Math.random() * 18 + "s"; const size = 14 + Math.random() * 14; el.style.width = el.style.height = size + "px"; box.appendChild(el); }
   })();
 
   if (FORM_URL) {
