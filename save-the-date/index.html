@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Save the Date · Adam &amp; Rachel</title>
+  <meta name="description" content="Save the date: Adam and Rachel are getting married on Friday, October 15, 2027 at The Inn at Barley Sheaf Farm.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Save the Date · Adam &amp; Rachel">
+  <meta property="og:description" content="Friday, October 15, 2027 · The Inn at Barley Sheaf Farm, Holicong, Pennsylvania">
+  <meta property="og:image" content="https://rachelandadampflanzer.com/images/venue.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1f3a2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../images/strip.jpg">
+  <style>
+    /* Same colours and typefaces as the main site (styles.css). */
+    :root {
+      --bg: #1f3a2e; --bg-alt: #19302a; --cream: #f5ecd7; --muted: #d6cbb2; --gold: #c9a54a; --gold-light: #e8c547;
+      --line: rgba(201, 165, 74, 0.45); --ink: #1f3a2e;
+      --serif: "Cormorant Garamond", Georgia, serif; --body: "EB Garamond", Georgia, serif; --script: "Pinyon Script", "Snell Roundhand", cursive;
+      --leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c9a54a' d='M12 1L13.6 4.6L15.8 3.6L15 8.6L18.6 6.2L19.2 8.6L22.6 8.2L20.4 12.2L21.6 13.4L16.2 16.2L16.6 17.8L12.6 17L12.6 23L11.4 23L11.4 17L7.4 17.8L7.8 16.2L2.4 13.4L3.6 12.2L1.4 8.2L4.8 8.6L5.4 6.2L9 8.6L8.2 3.6L10.4 4.6Z'/%3E%3C/svg%3E");
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--cream); font-family: var(--body); font-size: 18px; line-height: 1.6; overflow-x: hidden; text-align: center;
+      background-image: radial-gradient(ellipse at 50% 0, rgba(201, 165, 74, 0.10), transparent 60%); }
+    .page { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+    html, body { overflow-x: clip; }
+    .eyebrow { font-family: var(--serif); font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin: 0; }
+    .script { font-family: var(--script); font-weight: 400; line-height: 1.1; margin: 0; }
+    .amp { color: var(--gold); }
+    .btn { display: inline-block; padding: 12px 28px; border: 1px solid var(--gold); color: var(--gold-light); background: none; text-decoration: none; cursor: pointer;
+      font-family: var(--serif); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
+    .btn:hover, .btn:active { background: var(--gold); color: var(--bg); }
+    .rule { width: 200px; height: 20px; margin: 0 auto; background: var(--leaf) center / 20px no-repeat,
+      linear-gradient(to right, transparent, var(--gold) 42%, transparent 42%, transparent 58%, var(--gold) 58%, transparent) center / 100% 1px no-repeat; }
+
+    /* 1. The booth */
+    .cover { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px 0 34px; }
+    .cover h1 { font-size: clamp(2.4rem, 12.5vw, 3.7rem); white-space: nowrap; color: var(--gold); }
+    .booth { position: relative; height: min(48vh, 430px); height: min(48svh, 430px); aspect-ratio: 560 / 1647; margin: 6px 0 4px; padding: 0; overflow: hidden;
+      background: linear-gradient(#0f1f19, #16292200 30%), #142620; border: 1px solid var(--gold);
+      box-shadow: 0 0 0 5px var(--bg-alt), 0 0 0 6px var(--line), inset 0 10px 22px rgba(0, 0, 0, 0.75), 0 18px 34px rgba(0, 0, 0, 0.35); }
+    .booth img { display: block; width: 100%; height: 100%; transform: translateY(-101%); }
+    .go .booth img { animation: print 3.6s 0.9s cubic-bezier(.3, 0, .2, 1) forwards; }
+    .booth::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 12px 16px -8px rgba(0, 0, 0, 0.7); }
+    /* it comes out the way a booth prints: one frame at a time, with a breath between */
+    @keyframes print { 0% { transform: translateY(-101%); } 26% { transform: translateY(-66%); } 36% { transform: translateY(-66%); } 60% { transform: translateY(-33%); } 70% { transform: translateY(-33%); } 100% { transform: translateY(0); } }
+    .std { font-size: clamp(2.3rem, 11vw, 3.1rem); }
+    .date { font-family: var(--serif); font-size: 1.55rem; letter-spacing: 0.14em; margin: -4px 0 8px; }
+    .fade { opacity: 0; }
+    .go .fade { animation: fade 1.2s forwards; }
+    .go .fade.d1 { animation-delay: .3s; } .go .fade.d2 { animation-delay: 4.1s; } .go .fade.d3 { animation-delay: 4.7s; }
+    @keyframes fade { to { opacity: 1; } }
+
+    /* 0. New Year's opening: disco ball, confetti, "Happy New Year!", "P.S." and then the save the date */
+    #intro { position: fixed; inset: 0; z-index: 50; background: var(--bg-alt); overflow: hidden; transition: opacity .9s; cursor: pointer; }
+    #intro.out { opacity: 0; pointer-events: none; }
+    #intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #intro p { position: absolute; left: 0; right: 0; margin: 0; padding: 0 16px; font-family: var(--script); line-height: 1.05; opacity: 0; pointer-events: none; }
+    #hny { top: 55%; font-size: clamp(3.2rem, 16vw, 5.2rem); color: var(--cream); text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
+    #ps { top: 54%; font-size: clamp(4.6rem, 24vw, 7.5rem); color: var(--gold); }
+    #intro p.pop { animation: pop .7s cubic-bezier(.2, 1.5, .4, 1) forwards; }
+    #intro p.bye { animation: bye .5s forwards; }
+    @keyframes pop { from { opacity: 0; transform: scale(.4) rotate(-6deg); } to { opacity: 1; transform: scale(1) rotate(-3deg); } }
+    @keyframes bye { from { opacity: 1; transform: scale(1) rotate(-3deg); } to { opacity: 0; transform: scale(1.15) rotate(-3deg); } }
+    body.intro { overflow: hidden; }
+
+    /* 2. The invitation */
+    .invite { padding: 70px 0 30px; }
+    .invite .where { font-size: clamp(2.5rem, 12vw, 3.4rem); margin: 10px 0 6px; }
+    .invite .when { font-family: var(--serif); font-size: 1.05rem; letter-spacing: 0.2em; text-transform: uppercase; margin: 0; }
+    .invite .town { color: var(--muted); font-style: italic; margin: 0 0 6px; }
+    .collage { position: relative; margin: 44px auto 0; width: 100%; max-width: 400px; aspect-ratio: 400 / 500; container-type: inline-size; }
+    .paper { position: absolute; background: #fbf6e9; color: var(--ink); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42); }
+    .paper::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(31, 58, 46, 0.35); pointer-events: none; }
+    .card-a { left: 6%; top: 0; width: 80%; aspect-ratio: 7 / 5; transform: rotate(-3deg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding-right: 13%; }
+    .card-a .script { font-size: 14.5cqw; line-height: .95; }
+    .card-a .names { margin-top: 8px; padding: 1px 16px 3px; border: 1px solid rgba(31, 58, 46, 0.5); border-radius: 50%; font-family: var(--script); font-size: 4.6cqw; }
+    .card-b { left: 15%; top: 53%; width: 78%; aspect-ratio: 7 / 4.6; transform: rotate(3.5deg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 6cqw; }
+    .card-b .small { font-family: var(--serif); font-size: 2.7cqw; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 2cqw; line-height: 1.5; }
+    .card-b .script { font-size: 7.6cqw; line-height: 1.12; }
+    .card-b .foot { font-family: var(--serif); font-size: 2.4cqw; letter-spacing: 0.22em; text-transform: uppercase; margin: 2.5cqw 0 0; opacity: .75; }
+    .strip { position: absolute; left: 0; top: 33%; width: 17%; transform: rotate(-7deg); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45); }
+    .polaroid { position: absolute; right: -1%; top: 11%; width: 30%; transform: rotate(9deg); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5); }
+    .collage img { display: block; height: auto; }
+    .rise { opacity: 0; translate: 0 26px; transition: opacity .9s, translate .9s cubic-bezier(.2, .7, .2, 1); }
+    .in .rise { opacity: 1; translate: 0 0; }
+    .in .rise.r2 { transition-delay: .25s; } .in .rise.r3 { transition-delay: .5s; } .in .rise.r4 { transition-delay: .7s; }
+
+    /* 3. Countdown */
+    .count { padding: 54px 0 20px; }
+    .clock { display: flex; justify-content: center; gap: 4px; margin: 16px 0 0; font-family: var(--serif); }
+    .clock div { min-width: 58px; }
+    .clock b { display: block; font-weight: 500; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--cream); }
+    .clock span { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .clock i { font-style: normal; font-size: 1.6rem; color: var(--gold); line-height: 1.5; }
+    .follow { font-family: var(--serif); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 34px auto 18px; max-width: 300px; line-height: 1.7; }
+
+    /* 4. Address form: only shown once FORM_URL below is filled in */
+    .address { padding: 50px 0 10px; }
+    .address h2 { font-family: var(--script); font-weight: 400; font-size: 3rem; margin: 0 0 6px; }
+    .address p { color: var(--muted); max-width: 340px; margin: 0 auto 22px; }
+    .address label { display: block; text-align: left; font-family: var(--serif); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin: 16px 0 6px; }
+    .address input, .address textarea { width: 100%; padding: 11px 12px; background: rgba(245, 236, 215, 0.05); border: 1px solid var(--line); color: var(--cream); font: inherit; border-radius: 0; }
+    .address textarea { min-height: 92px; resize: vertical; }
+    .address input:focus, .address textarea:focus { outline: none; border-color: var(--gold-light); }
+    .address .btn { margin-top: 24px; }
+    .thanks h2 { font-size: 3.2rem; }
+    [hidden] { display: none !important; }
+
+    .end { padding: 46px 0 calc(60px + env(safe-area-inset-bottom)); }
+    .end .btn { margin-top: 30px; }
+    @media (prefers-reduced-motion: reduce) {
+      .booth img, .go .booth img { animation: none; transform: none; } .fade, .go .fade { animation: none; opacity: 1; } #intro { display: none; } .rise { opacity: 1; translate: 0 0; transition: none; } html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="intro">
+<div id="intro" aria-hidden="true"><canvas id="fx"></canvas><p id="hny">Happy New Year!</p><p id="ps">P.S.</p></div>
+<noscript><style>#intro { display: none; } .fade { opacity: 1; } .booth img { transform: none; } .rise { opacity: 1; translate: 0 0; } body.intro { overflow: auto; }</style></noscript>
+<main class="page">
+
+  <section class="cover">
+    <p class="eyebrow fade d1">We are getting married!</p>
+    <h1 class="script fade d1">Adam &amp; Rachel</h1>
+    <div class="booth"><img src="../images/strip.jpg" alt="Three photo booth pictures of Adam and Rachel" width="560" height="1647"></div>
+    <p class="script std fade d2">Save the Date</p>
+    <p class="date fade d2">10 . 15 . 2027</p>
+    <a class="btn fade d3" href="#invite">Open Invitation</a>
+  </section>
+
+  <section class="invite" id="invite">
+    <p class="eyebrow rise">Meet us at</p>
+    <h2 class="script where rise">The Inn at Barley Sheaf Farm</h2>
+    <p class="town rise">Holicong, Pennsylvania</p>
+    <p class="when rise r2">Friday, October 15, 2027</p>
+    <div class="collage">
+      <div class="paper card-a rise r2"><p class="script">Save<br>the Date</p><span class="names">Adam &amp; Rachel</span></div>
+      <div class="paper card-b rise r3">
+        <p class="small">Friday, October 15, 2027<br>The Inn at Barley Sheaf Farm</p>
+        <p class="script">We'd love for you to join us at our wedding!</p>
+        <p class="foot">Formal invitation to follow</p>
+      </div>
+      <img class="strip rise r4" src="../images/strip.jpg" alt="" width="560" height="1647">
+      <img class="polaroid rise r4" src="../images/polaroid.jpg" alt="Adam and Rachel" width="634" height="1011">
+    </div>
+  </section>
+
+  <section class="count">
+    <p class="eyebrow rise">We hope you can join us in</p>
+    <div class="clock rise" id="clock" aria-live="off">
+      <div><b id="c-mo">0</b><span>Months</span></div><i>:</i>
+      <div><b id="c-d">0</b><span>Days</span></div><i>:</i>
+      <div><b id="c-h">0</b><span>Hours</span></div><i>:</i>
+      <div><b id="c-m">0</b><span>Minutes</span></div><i>:</i>
+      <div><b id="c-s">0</b><span>Seconds</span></div>
+    </div>
+    <div id="ask" hidden>
+      <p class="follow">Formal invitation to follow. Please share your address below.</p>
+      <a class="btn" href="#address">Share your address</a>
+    </div>
+  </section>
+
+  <section class="address" id="address" hidden>
+    <form id="form">
+      <h2>Details</h2>
+      <p>We'd love for you to be part of our celebration. Please share your mailing address so we can send the invitation.</p>
+      <label for="f-name">Your full name</label><input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-addr">Mailing address</label><textarea id="f-addr" name="address" autocomplete="street-address" required></textarea>
+      <label for="f-note">Anything else?</label><input id="f-note" name="note">
+      <button class="btn" type="submit">Send</button>
+      <p id="f-err" hidden>That didn't go through. Please try again, or text us your address.</p>
+    </form>
+    <div class="thanks" id="thanks" hidden><h2>Thank you!</h2><p>We cannot wait to celebrate with you.</p></div>
+  </section>
+
+  <section class="end">
+    <div class="rule"></div>
+    <a class="btn" href="/">Wedding website</a>
+  </section>
+
+</main>
+<script>
+  // Where the address form sends its answers. Empty = the form and its button stay hidden.
+  const FORM_URL = "";
+
+  // Countdown to the wedding day (midnight Eastern, October 15, 2027)
+  const DAY = new Date("2027-10-15T00:00:00-04:00");
+  const $ = id => document.getElementById(id);
+  function tick() {
+    const now = new Date(); if (now >= DAY) { for (const k of ["mo", "d", "h", "m", "s"]) $("c-" + k).textContent = 0; return; }
+    let mo = (DAY.getFullYear() - now.getFullYear()) * 12 + DAY.getMonth() - now.getMonth();
+    const plus = n => { const t = new Date(now); const day = t.getDate(); t.setDate(1); t.setMonth(t.getMonth() + n); t.setDate(Math.min(day, new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate())); return t; };
+    if (plus(mo) > DAY) mo--;
+    let s = Math.floor((DAY - plus(mo)) / 1000);
+    $("c-mo").textContent = mo; $("c-d").textContent = Math.floor(s / 86400); s %= 86400;
+    $("c-h").textContent = Math.floor(s / 3600); s %= 3600; $("c-m").textContent = Math.floor(s / 60); $("c-s").textContent = s % 60;
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Sections ease in as they scroll into view
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .18 });
+    document.querySelectorAll(".invite, .count").forEach(s => io.observe(s));
+  } else document.querySelectorAll(".invite, .count").forEach(s => s.classList.add("in"));
+
+  // ---- Opening: a disco ball drops in, confetti bursts with "Happy New Year!", then "P.S." and the save the date.
+  // Tap anywhere to skip. Skipped entirely for people who ask their phone for reduced motion.
+  (function () {
+    const intro = $("intro"), cv = $("fx"), g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let done = false;
+    const finish = () => { if (done) return; done = true; intro.classList.add("out"); document.body.classList.remove("intro"); document.body.classList.add("go"); setTimeout(() => intro.remove(), 1000); };
+    if (still || !g) { finish(); return; }
+    intro.addEventListener("click", finish);
+    let W, H, D; const size = () => { D = Math.min(2, devicePixelRatio || 1); W = intro.clientWidth; H = intro.clientHeight; cv.width = W * D; cv.height = H * D; }; size(); addEventListener("resize", size);
+    const hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+    const COLS = ["#c9a54a", "#e8c547", "#f5ecd7", "#ffffff", "#d6cbb2", "#8fb39c"], bits = [];
+    const ease = t => 1 - Math.pow(1 - t, 3), t0 = performance.now(); let burst = false, last = t0;
+    const T_BURST = 1.5, T_PS = 4.3, T_END = 6.4;
+    function frame(now) {
+      if (done) return; const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+      g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
+      const R = Math.min(W * .2, H * .13, 110), drop = ease(Math.min(1, t / 1.1)), bx = W / 2 + Math.sin(t * 1.3) * 3, by = -R + (H * .27 + R) * drop, spin = t * .9;
+      // light thrown round the room
+      for (let i = 0; i < 26; i++) { const a = spin * .7 + i * 2.399, r = (.22 + hash(i) * .62) * Math.max(W, H), x = bx + Math.cos(a) * r, y = by + Math.sin(a) * r * .8, s = 5 + hash(i + 9) * 9;
+        const gr = g.createRadialGradient(x, y, 0, x, y, s * 2.4); gr.addColorStop(0, i % 3 ? "rgba(232,197,71,.5)" : "rgba(245,236,215,.55)"); gr.addColorStop(1, "rgba(232,197,71,0)");
+        g.globalAlpha = drop * (.35 + .65 * Math.abs(Math.sin(t * 2 + i))); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, s * 2.4, s * 1.5, a, 0, 6.283); g.fill(); }
+      g.globalAlpha = 1;
+      // the string and the ball: a sphere of small mirrors, turning
+      g.strokeStyle = "rgba(201,165,74,.8)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(bx, 0); g.lineTo(bx, by - R); g.stroke();
+      g.fillStyle = "#0d1a15"; g.beginPath(); g.arc(bx, by, R * 1.01, 0, 6.283); g.fill();
+      const NLAT = 11, st = Math.PI / NLAT, L = [-.45, -.55, .7];
+      for (let i = 0; i < NLAT; i++) { const la0 = -Math.PI / 2 + i * st, la1 = la0 + st, lam = (la0 + la1) / 2, n = Math.max(4, Math.round(2 * NLAT * Math.cos(lam))), sl = 2 * Math.PI / n;
+        for (let j = 0; j < n; j++) { const lo0 = j * sl + spin + i * .3, lom = lo0 + sl / 2, nz = Math.cos(lam) * Math.cos(lom); if (nz <= .02) continue;
+          const nx = Math.cos(lam) * Math.sin(lom), ny = Math.sin(lam), P = (la, lo) => [bx + R * Math.cos(la) * Math.sin(lo), by + R * Math.sin(la)];
+          const a = P(la0, lo0), b = P(la0, lo0 + sl), c = P(la1, lo0 + sl), d = P(la1, lo0);
+          const dif = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]), id = i * 37 + j, fl = Math.pow(Math.max(0, Math.sin(lom * 3 + hash(id) * 6.283 + t * 2)), 14);
+          const v = .16 + dif * .55 + hash(id) * .16 + fl * .9, gold = hash(id + 5) > .62;
+          g.fillStyle = gold ? `rgb(${Math.min(255, v * 262)},${Math.min(255, v * 214)},${Math.min(255, v * 96)})` : `rgb(${Math.min(255, v * 250)},${Math.min(255, v * 246)},${Math.min(255, v * 228)})`;
+          g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); g.strokeStyle = "rgba(13,26,21,.9)"; g.lineWidth = .8; g.stroke(); } }
+      const sh = g.createRadialGradient(bx - R * .35, by - R * .4, R * .05, bx, by, R); sh.addColorStop(0, "rgba(255,255,255,.28)"); sh.addColorStop(.5, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(0,0,0,.45)");
+      g.fillStyle = sh; g.beginPath(); g.arc(bx, by, R, 0, 6.283); g.fill();
+      // confetti
+      if (!burst && t > T_BURST) { burst = true; $("hny").classList.add("pop");
+        for (let i = 0; i < 260; i++) { const a = Math.random() * 6.283, sp = (.35 + Math.random()) * Math.max(W, H) * .95;
+          bits.push({ x: bx, y: by, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - H * .35, w: 6 + Math.random() * 9, h: 10 + Math.random() * 12, r: Math.random() * 6.283, vr: (Math.random() - .5) * 12, c: COLS[i % COLS.length], ph: Math.random() * 6.283, round: i % 5 === 0 }); } }
+      for (const b of bits) { b.vx *= Math.pow(.2, dt); b.vy = b.vy * Math.pow(.25, dt) + H * 1.1 * dt; b.x += b.vx * dt + Math.sin(t * 3 + b.ph) * 22 * dt; b.y += b.vy * dt; b.r += b.vr * dt;
+        if (b.y > H + 30) continue; g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.scale(1, Math.cos(t * 5 + b.ph)); g.fillStyle = b.c;
+        if (b.round) { g.beginPath(); g.arc(0, 0, b.w * .5, 0, 6.283); g.fill(); } else g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore(); }
+      if (t > T_PS - .5 && !$("hny").classList.contains("bye")) $("hny").classList.replace("pop", "bye");
+      if (t > T_PS && !$("ps").classList.contains("pop")) $("ps").classList.add("pop");
+      if (t > T_END) { finish(); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  if (FORM_URL) {
+    $("ask").hidden = false; $("address").hidden = false;
+    $("form").addEventListener("submit", async e => {
+      e.preventDefault(); $("f-err").hidden = true;
+      try { await fetch(FORM_URL, { method: "POST", mode: "no-cors", body: new FormData(e.target) }); $("form").hidden = true; $("thanks").hidden = false; }
+      catch (err) { $("f-err").hidden = false; }
+    });
+  }
+</script>
+</body>
+</html>
