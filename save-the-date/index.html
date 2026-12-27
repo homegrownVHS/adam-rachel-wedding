@@ -192,8 +192,9 @@
 
 </main>
 <script>
-  // Where the address form sends its answers. Empty = the form and its button stay hidden.
-  const FORM_URL = "";
+  // Where the address form sends its answers: the "Wedding addresses" Google Form. Empty = the form and its button stay hidden.
+  const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScni8EtyZROAjYNalRz5zpOyHLjofBak8z7CPKBvoMdbzmPqg/formResponse";
+  const F_NAME = "entry.263720752", F_ADDR = "entry.465088931";   // the form's "Full name" and "Mailing address" questions
 
   // Countdown to the wedding day (midnight Eastern, October 15, 2027)
   const DAY = new Date("2027-10-15T00:00:00-04:00");
@@ -221,7 +222,7 @@
     const intro = $("intro"), cv = $("fx"), g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let done = false;
     const finish = () => { if (done) return; done = true; intro.classList.add("out"); document.body.classList.remove("intro"); document.body.classList.add("go"); setTimeout(() => intro.remove(), 1000); };
-    if (still || !g) { finish(); return; }
+    if (still || !g || location.hash === "#address") { finish(); return; }
     intro.addEventListener("click", finish);
     let W, H, D; const size = () => { D = Math.min(2, devicePixelRatio || 1); W = intro.clientWidth; H = intro.clientHeight; cv.width = W * D; cv.height = H * D; }; size(); addEventListener("resize", size);
     // a soft glowing dot, drawn once per colour and stamped for every spark
@@ -281,9 +282,12 @@
 
   if (FORM_URL) {
     $("ask").hidden = false; $("address").hidden = false;
+    if (location.hash === "#address") requestAnimationFrame(() => $("address").scrollIntoView());
     $("form").addEventListener("submit", async e => {
       e.preventDefault(); $("f-err").hidden = true;
-      try { await fetch(FORM_URL, { method: "POST", mode: "no-cors", body: new FormData(e.target) }); $("form").hidden = true; $("thanks").hidden = false; }
+      const one = v => v.trim().replace(/\s*\n+\s*/g, ", "), note = one($("f-note").value), body = new URLSearchParams();
+      body.set(F_NAME, one($("f-name").value)); body.set(F_ADDR, one($("f-addr").value) + (note ? " | Note: " + note : ""));   // the note rides along with the address
+      try { await fetch(FORM_URL, { method: "POST", mode: "no-cors", body }); $("form").hidden = true; $("thanks").hidden = false; $("thanks").scrollIntoView({ block: "center" }); }
       catch (err) { $("f-err").hidden = false; }
     });
   }
